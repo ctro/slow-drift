@@ -1,0 +1,7 @@
+// Which kinds of world play too much alike? Six worlds of each, by their notes alone: pace, density, register, leaps, off-beats, tones in the scale. node test/alike.js
+const { KINDS, many, world } = require('./lib.js'), N = 6, avg = a => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length);
+const jobs = KINDS.flatMap((_, k) => Array.from({ length: N }, (_, s) => ({ k, num: (s + 1) * 53, w: world(k, (s + 1) * 53) })));
+many(jobs.map(j => ['compose', j.k, j.num, Math.round(60 * j.w.bpm / 15)])).then(r => { const M = KINDS.map((_, k) => { const rows = r.slice(k * N, k * N + N).map((l, s) => { const w = jobs[k * N + s].w, p = l.map(x => x.split(' ')).filter(x => x[0] === 'P').map(x => x.map(Number)), n = p.map(x => x[3]), d = n.slice(1).map((x, i) => x - n[i]), at = p.map(x => x[1]), g = at.slice(1).map((x, i) => x - at[i]);
+      return [w.bpm / 12, p.length / 60 * 3, avg(n) / 3, avg(d.map(Math.abs)) / 1.5, avg(d.map(Math.sign)) * 5, avg(at.map(x => x % 4 ? 1 : 0)) * 4, Math.sqrt(avg(g.map(x => (x - avg(g)) ** 2))) / 1.5, w.off * 1.2, w.haze * 8, avg(p.map(x => x[4])) * 10]; }); return rows[0].map((_, i) => avg(rows.map(x => x[i]))); });
+  const pairs = []; KINDS.forEach((a, i) => KINDS.forEach((b, j) => { if (j > i) pairs.push([Math.sqrt(M[i].reduce((s, x, q) => s + (x - M[j][q]) ** 2, 0)), a, b]); })); pairs.sort((x, y) => x[0] - y[0]);
+  console.log('between kinds: closest', pairs[0][0].toFixed(2), 'middle', pairs[pairs.length >> 1][0].toFixed(2), '| most alike:', pairs.slice(0, 8).map(p => `${p[1]}/${p[2]} ${p[0].toFixed(1)}`).join(', ')); });

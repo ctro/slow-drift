@@ -1,0 +1,6 @@
+// The delay on the FX button: heard, never louder than it should be, never broken, howling included. node test/mono.js
+const { SR, sound } = require('./lib.js');
+const run = (kind, env) => { const [L, R] = sound(['render', kind, 5, 16], env); let s = 0, pk = 0, bad = 0, c = 0; for (const o of [L, R]) for (let i = SR * 4; i < o.length; i++) { const x = o[i]; if (!isFinite(x)) bad++; s += x * x; pk = Math.max(pk, Math.abs(x)); c++; } return { db: 10 * Math.log10(s / c), pk, bad }; };
+let fail = 0; const CASES = [['as it starts', '.35,.88,.62,.5,.15,.5'], ['ribbon held', '.35,.88,.62,.5,.15,.5', 60], ['full howl', '.35,.88,.62,1,.15,.5', 60], ['everything up', '1,1,1,1,1,1', 84], ['only echo', '.35,.88,.62,.5,.15,1'], ['filter shut', '.35,0,.62,.5,0,.5']];
+for (const kind of [0, 14, 28]) { const dry = run(kind, {}); for (const [n, k, note] of CASES) { const m = run(kind, { MONO: k, ...(note ? { NOTE: note } : {}) }), up = m.db - dry.db, bad = m.bad || m.pk > 1.0001 || up > 9 || (up < -6 && n !== 'filter shut'); if (bad) fail++; console.log(bad ? 'FAIL' : 'ok  ', 'kind', kind, n.padEnd(16), 'world', dry.db.toFixed(1), 'with delay', m.db.toFixed(1), 'peak', m.pk.toFixed(2)); } }
+process.exitCode = fail ? 1 : 0;

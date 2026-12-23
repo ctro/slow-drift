@@ -1,0 +1,128 @@
+# One picture of each kind of world
+wait 1500
+turn SELECT 1
+wait 6500
+shot kind0.png
+turn SELECT 1
+wait 6500
+shot kind1.png
+turn SELECT 1
+wait 6500
+shot kind2.png
+turn SELECT 1
+wait 6500
+shot kind3.png
+turn SELECT 1
+wait 6500
+shot kind4.png
+turn SELECT 1
+wait 6500
+shot kind5.png
+turn SELECT 1
+wait 6500
+shot kind6.png
+turn SELECT 1
+wait 6500
+shot kind7.png
+turn SELECT 1
+wait 6500
+shot kind8.png
+turn SELECT 1
+wait 6500
+shot kind9.png
+turn SELECT 1
+wait 6500
+shot kind10.png
+turn SELECT 1
+wait 6500
+shot kind11.png
+turn SELECT 1
+wait 6500
+shot kind12.png
+turn SELECT 1
+wait 6500
+shot kind13.png
+turn SELECT 1
+wait 6500
+shot kind14.png
+turn SELECT 1
+wait 6500
+shot kind15.png
+turn SELECT 1
+wait 6500
+shot kind16.png
+turn SELECT 1
+wait 6500
+shot kind17.png
+turn SELECT 1
+wait 6500
+shot kind18.png
+turn SELECT 1
+wait 6500
+shot kind19.png
+turn SELECT 1
+wait 6500
+shot kind20.png
+turn SELECT 1
+wait 6500
+shot kind21.png
+turn SELECT 1
+wait 6500
+shot kind22.png
+turn SELECT 1
+wait 6500
+shot kind23.png
+turn SELECT 1
+wait 6500
+shot kind24.png
+turn SELECT 1
+wait 6500
+shot kind25.png
+turn SELECT 1
+wait 6500
+shot kind26.png
+turn SELECT 1
+wait 6500
+shot kind27.png
+turn SELECT 1
+wait 6500
+shot kind28.png
+turn SELECT 1
+wait 6500
+shot kind29.png
+turn SELECT 1
+wait 6500
+shot kind30.png
+turn SELECT 1
+wait 6500
+shot kind31.png
+turn SELECT 1
+wait 6500
+shot kind32.png
+turn SELECT 1
+wait 6500
+shot kind33.png
+turn SELECT 1
+wait 6500
+shot kind34.png
+turn SELECT 1
+wait 6500
+shot kind35.png
+turn SELECT 1
+wait 6500
+shot kind36.png
+turn SELECT 1
+wait 6500
+shot kind37.png
+turn SELECT 1
+wait 6500
+shot kind38.png
+turn SELECT 1
+wait 6500
+shot kind39.png
+turn SELECT 1
+wait 6500
+shot kind40.png
+turn SELECT 1
+wait 6500
+shot kind41.png

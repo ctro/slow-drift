@@ -1,0 +1,65 @@
+# The centre opening, chord by chord: one kind of each figure, a second and a half apart
+turn SELECT 1
+wait 1500
+shot u0.png
+wait 1800
+shot u1.png
+wait 1800
+shot u2.png
+wait 1800
+shot u3.png
+wait 1800
+shot u4.png
+wait 1800
+shot u5.png
+wait 1800
+shot u6.png
+wait 1800
+turn SELECT 1
+wait 1500
+shot u7.png
+wait 1800
+shot u8.png
+wait 1800
+shot u9.png
+wait 1800
+shot u10.png
+wait 1800
+shot u11.png
+wait 1800
+shot u12.png
+wait 1800
+shot u13.png
+wait 1800
+turn SELECT 1
+wait 1500
+shot u14.png
+wait 1800
+shot u15.png
+wait 1800
+shot u16.png
+wait 1800
+shot u17.png
+wait 1800
+shot u18.png
+wait 1800
+shot u19.png
+wait 1800
+shot u20.png
+wait 1800
+turn SELECT 1
+wait 1500
+shot u21.png
+wait 1800
+shot u22.png
+wait 1800
+shot u23.png
+wait 1800
+shot u24.png
+wait 1800
+shot u25.png
+wait 1800
+shot u26.png
+wait 1800
+shot u27.png
+wait 1800

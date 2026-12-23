@@ -1,0 +1,139 @@
+# Drift in the simulator: every control does what it says
+wait 2500
+expect playing 1
+expect saved 0
+shot start.png
+# pick a world by its number
+turn SELECT 1
+wait 200
+shot picking.png
+wait 2500
+turn PRESET 5
+wait 2500
+expect bells >1
+expect kicks >0
+# knobs
+turn K3 4
+expect beat 60
+turn K1 -6
+expect light 35
+shot knob.png
+# keys: F# is home in one world only, so at least one of these is refused or taken out
+tapkey 0
+tapkey 2
+tapkey 4
+wait 300
+shot keys.png
+# the mono delay: its knobs are its own, the keys are the ribbon, and Drift is as it was afterwards
+tap FX
+wait 100
+expect fx 1
+turn K4 4
+expect feedback 60
+expect light 35
+shot fx.png
+wait 1000
+key 7 down
+wait 300
+expect finger 7
+shot fxkey.png
+leds
+tap SAVE
+wait 200
+shot fxsave.png
+expect saved 1
+press SAVE
+wait 1500
+release SAVE
+wait 200
+expect saved 0
+key 7 up
+wait 1500
+tap FX
+wait 100
+expect fx 0
+# HOME and PLAY together: a visitor, until you touch something
+press HOME
+wait 100
+tap PLAY
+release HOME
+wait 200
+expect ghost 1
+expect playing 1
+turn K1 1
+wait 100
+expect ghost 0
+turn K1 -1
+expect light 35
+expect beat 60
+wait 2000
+tapkey 7
+wait 200
+shot key.png
+wait 1500
+# save, leave, come back
+tap SAVE
+wait 300
+shot saved.png
+expect saved 1
+expect at 0
+tap HOME
+wait 2500
+expect at -1
+shot home.png
+tap SEL
+wait 2500
+expect at 0
+tap ARP
+wait 2500
+expect at -1
+# pause and play
+tap PLAY
+wait 300
+expect playing 0
+tap PLAY
+wait 300
+expect playing 1
+# the knobs left alone are remembered
+wait 21000
+# power off and on: the saved world is still there, and the start is a new one
+power
+wait 1500
+expect saved 1
+expect playing 1
+expect beat 60
+expect light 35
+tap SEL
+wait 1500
+expect at 0
+press SAVE
+wait 1500
+release SAVE
+wait 200
+expect saved 0
+# the melody by octaves: two each way, no further
+tap OCT+
+wait 100
+tap OCT+
+wait 100
+expect oct 2
+tap OCT+
+wait 100
+expect oct 2
+tap OCT-
+wait 100
+tap OCT-
+wait 100
+tap OCT-
+wait 100
+tap OCT-
+wait 100
+tap OCT-
+wait 100
+expect oct -2
+wait 3000
+tap OCT+
+wait 100
+tap OCT+
+wait 100
+expect oct 0

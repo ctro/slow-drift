@@ -1,0 +1,27 @@
+# Drift on the FM-1: build settings (vendor/fm1-base/tools/build.py)
+name = "SLOW-DRIFT"
+title = "Slow Drift"
+id_prefix = "FM-1_979"         # no other firmware on The Firmware Hub starts with it (2026-12-23); 9NN: its installer picks up an interrupted install
+usb_manufacturer = "Slow Drift"
+usb_product = "SLOW DRIFT FM-1"
+o2 = ["dsp/drift.c"]
+o2_cflags = ["-fno-vectorize", "-fno-slp-vectorize"]
+words = "words.tsv"
+font_full = ["L"]              # the panel's titles
+ble = false
+companion = false
+cpu2 = true                    # half the voices on the second core
+cpu2_stack = 4096
+cpu2_fallback = true           # one core until power-off if it ever misreads
+audio_ahead = true             # a chord's start may run long without a dropout
+tagline = "a small world that plays itself"
+repo = "https://github.com/ctro/slow-drift"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal."
+author = "ctro"
+description = "A generative ambient instrument: every start is a different small world of drone, chords, melody and a light beat, always changing."
+tags = ["synth"]
+install = "https://ctro.net/slow-drift/install/"
+site = "https://ctro.net/slow-drift/"
+screenshot = "docs/card.png"
+ram_layout = "packed"         # code, data and buffers share the RAM: the sound outgrew the fixed 32 KB

@@ -1,0 +1,24 @@
+# A version tag (v1.0) builds the firmware from this source on GitHub, tests it, signs it and makes the release.
+name: release
+on:
+  push:
+    tags: ['v[0-9]*']
+jobs:
+  build:
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v1
+    permissions:
+      contents: write        # the release
+      id-token: write        # the signing certificate
+      attestations: write    # the attestation
+    with:
+      build: |
+        set -euo pipefail
+        git submodule update --init --recursive
+        sudo apt-get install -y -qq libfribidi0
+        node port/gen_tables.js
+        git diff --exit-code
+        python3 vendor/fm1-base/tools/build.py port/app --release "${GITHUB_REF_NAME#v}"
+        mkdir -p build/release
+        cp port/app/build/slow-drift-*.fwsc build/release/
+      test: sh test/all.sh
+      packages: build/release/*.fwsc

@@ -1,0 +1,10 @@
+{
+  "what": "A small world that plays itself: a generative ambient and lofi instrument. Drones, chords, a melody and soft beats keep changing on their own, with an unfolding picture. Four knobs steer it, one dial holds 42 kinds of world, the keys change the scale, and FX sends it all through a wobbly echo.",
+  "author": "ctro",
+  "kinds": ["synth"],
+  "play": "https://ctro.net/slow-drift/emu/",
+  "cheat": "https://ctro.net/slow-drift/manual/",
+  "image": "docs/card.png",
+  "sounds": "none",
+  "color": "#5BB4F5"
+}

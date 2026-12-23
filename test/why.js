@@ -1,0 +1,5 @@
+// What do the weak worlds share? OUT=scores.json node test/worlds.js 3 3, then node test/why.js scores.json
+const o = JSON.parse(require('fs').readFileSync(process.argv[2])), bad = o.filter(x => x.fail.length); console.log(o.length, 'worlds,', bad.length, 'miss a rule'); for (const b of bad) console.log(' ', b.kind, b.num, b.fail.map(q => q + ' ' + b.m[q].toFixed(2)).join(', '), '|', b.w);
+const by = (i, q) => { const m = {}; for (const x of o) (m[i < 0 ? x.kind : x.w.split(', ')[i]] ||= []).push(x.m[q]); return Object.entries(m).map(([k, v]) => [k, v.reduce((a, b) => a + b) / v.length, v.length]).sort((a, b) => a[1] - b[1]).map(([k, v, n]) => `${k} ${v.toFixed(1)} (${n})`).join(', '); };
+for (const [t, i, q] of [['beat by pattern', 7, 'beat'], ['beat by kit', 8, 'beat'], ['lead by way of playing', 0, 'lead'], ['lead by player', 3, 'lead'], ['loudness by kind', -1, 'loud'], ['loudness by pad', 5, 'loud']]) console.log('\n' + t + ':', by(i, q));
+console.log('\nnote rubs:\n ' + o.filter(x => x.m.clash > .04).map(x => x.kind + ' ' + x.num + ' ' + x.m.clash.toFixed(2) + ' | ' + x.w).join('\n '));

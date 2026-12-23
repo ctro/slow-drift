@@ -1,0 +1,28 @@
+wait 3000
+turn K3 4
+wait 200
+shot start.png
+wait 2500
+turn K2 -9
+wait 200
+shot picking.png
+wait 2500
+turn K1 -8
+wait 200
+shot knob.png
+wait 2500
+turn K4 8
+wait 200
+shot keys.png
+wait 2500
+turn ALGO 1
+wait 200
+shot kind0.png
+wait 2500
+turn SELECT 1
+wait 200
+shot kind1.png
+wait 4000
+turn K1 20
+wait 200
+shot kind2.png

@@ -1,0 +1,49 @@
+# a tap of SAVE keeps a world, whatever the clock says; it never deletes one
+wait 1500
+tap SAVE
+wait 302
+expect saved 1
+tap HOME
+wait 1501
+tap SAVE
+wait 301
+expect saved 2
+tap HOME
+wait 1501
+tap SAVE
+wait 302
+expect saved 3
+tap HOME
+wait 1501
+tap SAVE
+wait 301
+expect saved 4
+tap HOME
+wait 1501
+tap SAVE
+wait 302
+expect saved 5
+tap HOME
+wait 1501
+tap SAVE
+wait 301
+expect saved 6
+tap HOME
+wait 1501
+tap SAVE
+wait 302
+expect saved 7
+tap HOME
+wait 1501
+tap SAVE
+wait 301
+expect saved 8
+tap HOME
+wait 1501
+# twice in a row is still one
+tap SAVE
+wait 301
+expect saved 9
+tap SAVE
+wait 302
+expect saved 9

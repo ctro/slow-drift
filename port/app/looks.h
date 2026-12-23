@@ -1,0 +1,2 @@
+/* Made by port/gen_tables.js: how a kind of world is drawn */
+enum { LOOK_BLOB, LOOK_LINES, LOOK_GRASS, LOOK_BARS, LOOK_BEADS, LOOK_FACETS, LOOK_POOLS, LOOK_DASHES, LOOK_FLAKES, LOOK_TWIGS, LOOK_ORBITS, LOOK_SUNFLOWER };
