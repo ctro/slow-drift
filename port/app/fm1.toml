@@ -1,7 +1,7 @@
 # Drift on the FM-1: build settings (vendor/fm1-base/tools/build.py)
 name = "SLOW-DRIFT"
 title = "Slow Drift"
-id_prefix = "FM-1_979"         # no other firmware on The Firmware Hub starts with it (2026-12-23); 9NN: its installer picks up an interrupted install
+id_prefix = "FM-1_24"          # 24, then the version: no range on The Firmware Hub covers it (2026-12-23), and it has the 8 digits its checker allows
 usb_manufacturer = "Slow Drift"
 usb_product = "SLOW DRIFT FM-1"
 o2 = ["dsp/drift.c"]
