@@ -1,14 +1,20 @@
 # Slow Drift
 
-A small world that plays itself, for the M-VAVE FM-1. Every start is somewhere else: a drone, chords, a melody and a soft beat, always changing.
+It is already playing when you arrive.
 
-![Slow Drift on the FM-1's screen: a blue star unfolding on dark green](manual/img/screen.png "One of 42 kinds of world")
+![A blue star unfolding on dark green, on the FM-1's screen](manual/img/screen.png "It unfolds.")
 
-- [Play it in the browser](emu/). It is the same program as on the synth.
-- [Install it](install/) from Chrome or Edge, with the FM-1 on USB. Back up your saves first.
-- [How to play it](manual/)
-- [Download {{PKG}}](firmware/{{PKG}}), version {{VERSION}}
-- [The source](https://github.com/ctro/slow-drift), under MPL-2.0
+Somewhere inside the M-VAVE FM-1 there is a small world that plays itself. Switch it on and you are standing in it, never quite where you were before. A drone. A few slow chords. Sometimes a voice.
+
+Stay a minute and it changes. You can nudge it. You don't have to.
+
+There are 41,958 of these places. No one has heard them all.
+
+- [Listen](emu/) in your browser. Nothing to install.
+- [Let it in](install/). Install it on your FM-1 over USB, from Chrome or Edge. Back up your saves first.
+- [Find your way around](manual/). What the knobs and keys do.
+- [Take the file](firmware/{{PKG}}). {{PKG}}, version {{VERSION}}.
+- [Look underneath](https://github.com/ctro/slow-drift). The source, under MPL-2.0.
 
 Built on fm1-base by Charles Vestal and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments).
 
