@@ -6,5 +6,6 @@
   "cheat": "https://ctro.net/slow-drift/manual/",
   "image": "docs/card.png",
   "sounds": "none",
+  "verify": "hub-04c3654e",
   "color": "#5BB4F5"
 }
