@@ -52,7 +52,7 @@ wait 1500
 tap FX
 wait 100
 expect fx 0
-# HOME and PLAY together: a visitor, until you touch something
+# HOME and PLAY together, until something is touched
 press HOME
 wait 100
 tap PLAY

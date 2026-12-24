@@ -115,7 +115,7 @@ static void visit(const keep_t *s) { keep_t t = *s; knobs(t.k); drift_load(&t.w)
 /* the delay's knobs, in words: five steps along each */
 static const char *const MFEEL[MK_N][5] = {{"slow swell", "breathing", "pulsing", "shaking", "buzzing"}, {"underwater", "muffled", "warm", "open", "biting"}, {"a flutter", "slapback", "walking", "wide apart", "far canyon"}, {"one echo", "a few", "long trail", "never ends", "howls"}, {"steady", "a little wobble", "seasick", "swooping", "wild"}, {"hardly any echo", "echo behind", "even", "mostly echo", "only echo"}};
 static void mono_turn_knob(int k, int32_t e) { ui.mk[k] = fm_clampf(ui.mk[k] + (float)e * .025f, 0.0f, 1.0f); ui.mhot = k; drift_mono_knob(k, ui.mk[k]); tell("", MFEEL[k][(int)fm_minf(4.0f, ui.mk[k] * 5.0f)], -1); }
-/* A visitor. Leave Drift alone for an hour, or press PLAY with HOME held, and a far, slow echo comes in over the world. Touch anything and it goes. */
+/* not in the guide */
 static void ghost(int on)
 {
     static const float G[MK_N] = {.02f, .8f, 1.0f, .68f, .35f, .4f}; int i; if (ui.fx || ui.ghost == on) return;

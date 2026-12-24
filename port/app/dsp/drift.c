@@ -216,7 +216,6 @@ void drift_init(uint32_t seed)
     memset(&D, 0, sizeof D);
     D.most = 6; D.cap = NV; D.rs = seed ? seed : 1u; D.rf = 1u; D.rn = seed ^ 0x5EEDu; D.rx = seed ^ 0xF00Du; memcpy(D.k, K, sizeof K); memcpy(D.ks, K, sizeof K);
     memset(D.recent, -1, sizeof D.recent); D.fade_to = 1.0f; D.beat_to = 1.0f; D.tp.at = 260.0f; D.tp.b = .3f; D.ph[0] = rnd(); D.ph[1] = rnd();
-    for (i = 0; i < 5; i++) D.gm[i].x = D.gm[i].y = .003f;
     for (i = 0; i < 8; i++) { D.rvi[i] = at; at += LINE_N8[i]; D.rve[i] = at; }
     { static const float M[MK_N] = {.35f, .88f, .62f, .5f, .15f, .5f}; for (i = 0; i < MK_N; i++) D.mo.k[i] = D.mo.s[i] = M[i]; D.mo.note = D.mo.to = 60.0f; }
     for (i = 0; i <= 1024; i++) SINT[i] = fm_sin_turns((float)i * (1.0f / 1024.0f));

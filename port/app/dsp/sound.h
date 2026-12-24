@@ -89,12 +89,16 @@ static HOT void v_string(voice_t *v, float *l, float *r, const float *noise)
 
 /* ------------------------------------------------- dirt and the room --- */
 /* tape: soft squash, dull top. sampler: low rate and few bits. amp: lopsided drive, all middle. It listens to how loud the part is. */
+static float grime(int p) { return fclamp(D.w.grit[p] * (1.45f - .9f * D.ks[DK_MOOD]), 0.0f, 1.0f); }
+static float drive(float a) { return (1.0f + 8.0f * a * a + 2.0f * a) * .25f; }
+/* a new world starts as if it had been playing: left as the last one had them, the first notes come out up to six times too loud */
+static COLD void settle(void) { for (int p = 0; p < DP_N; p++) { float d = drive(grime(p)); D.gm[p].x = .003f; D.gm[p].y = .6f * d * d / (1.0f + d * d); } }
 static HOT void dirty(int p, float *l, float *r, int h)   /* h: these come at half rate */
 {
     const int n = CH >> h; const float up = h ? 2.0f : 1.0f;
-    grime_t *g = &D.gm[p]; float a = fclamp(D.w.grit[p] * (1.45f - .9f * D.ks[DK_MOOD]), 0.0f, 1.0f), ex = 0.0f, ey = 0.0f, drv, bias, tb, back, rate, q, iq, kt, kl, mx, k; int kd = D.w.dirt, i;
+    grime_t *g = &D.gm[p]; float a = grime(p), ex = 0.0f, ey = 0.0f, drv, bias, tb, back, rate, q, iq, kt, kl, mx, k; int kd = D.w.dirt, i;
     if (a < .04f) return;
-    drv = (1.0f + 8.0f * a * a + 2.0f * a) / (4.0f * fm_maxf(.018f, fm_sqrtf(g->x))); bias = kd == DIRT_AMP ? .5f * a : .12f * a; tb = fm_tanhf(bias); back = fm_minf(5.0f, fm_sqrtf(g->x / fm_maxf(1e-7f, g->y)));
+    drv = drive(a) / fm_maxf(.018f, fm_sqrtf(g->x)); bias = kd == DIRT_AMP ? .5f * a : .12f * a; tb = fm_tanhf(bias); back = fm_minf(5.0f, fm_sqrtf(g->x / fm_maxf(1e-7f, g->y)));
     rate = lerp(22000.0f, 6500.0f, a) / SR * up; q = fm_exp2f(lerp(9.0f, 5.2f, a)); iq = 1.0f / q; kt = pole_h(h, kd == DIRT_SAMPLER ? lerp(9000.0f, 3600.0f, a) : kd == DIRT_AMP ? 3400.0f : lerp(8500.0f, 3300.0f, a)); kl = (kd == DIRT_AMP ? .028f : .002f) * up; mx = fm_minf(1.0f, .3f + a);
     { float al = g->al, ar = g->ar, bl = g->bl, br = g->br, U[CH], V[CH], dry = 1.0f - mx, wet = back * mx;
     for (i = 0; i < n; i++) { float x = l[i]; ex += x * x; U[i] = fm_tanhf(x * drv + bias) - tb; }

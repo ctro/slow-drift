@@ -1,17 +1,17 @@
 # Slow Drift
 
-It is already playing when you arrive.
+It started without you.
 
 ![A blue star unfolding on dark green, on the FM-1's screen](manual/img/screen.png "It unfolds.")
 
-Somewhere inside the M-VAVE FM-1 there is a small world that plays itself. Switch it on and you are standing in it, never quite where you were before. A drone. A few slow chords. Sometimes a voice.
+Switch on an M-VAVE FM-1 with Slow Drift inside and a world is already going: a drone, some slow chords, perhaps a panpipe. It has a name, like Rorone or Serola Selen. Nobody chose it.
 
-Stay a minute and it changes. You can nudge it. You don't have to.
+Leave it alone and in a minute or two something shifts. Four knobs lean on it: Light, Complexity, Beat and Evolution. Try the FX button with the volume down first.
 
-There are 41,958 of these places. No one has heard them all.
+There are 41,958 worlds. At a minute each, that is twenty-nine days.
 
-- [Listen](emu/) in your browser. Nothing to install.
-- [Let it in](install/). Install it on your FM-1 over USB, from Chrome or Edge. Back up your saves first.
+- [Listen](emu/) in your browser. Press Switch on. Nothing to install.
+- [Put it on your FM-1](install/) over USB, from Chrome or Edge. Back up your saves first: every firmware keeps them in the same memory.
 - [Find your way around](manual/). What the knobs and keys do.
 - [Take the file](firmware/{{PKG}}). {{PKG}}, version {{VERSION}}.
 - [Look underneath](https://github.com/ctro/slow-drift). The source, under MPL-2.0.

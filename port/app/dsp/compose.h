@@ -199,11 +199,12 @@ static void set_drone(void)
     D.home = low(D.w.root);
     if (!m->plucked) for (i = 0; i < m->nshape; i++) { int o = (int)m->shape[i][0]; v_start(v_alloc(DP_DRONE), m, D.home + (fifth && o % 12 ? o + 5 : o), m->shape[i][1], m->shape[i][2]); }
 }
+static void settle(void);                /* in sound.h */
 static COLD void begin(void)
 {
     D.step = -1; D.to_step = 0.0f; D.ci = -1; D.cycle = 0; D.fresh = 1;
     D.old_keys = D.old_pad = D.old_kit = -1; D.morph = 1.0f; hits(&D.pat, D.w.groove); hits(&D.goal, D.w.groove); D.beat = D.beat_to = 0.0f; D.voiced = 0; D.nq = 0; plan();
-    D.zone = zone0(); D.new_mode = -1; D.have = 0; set_drone(); say(SAY_WORLD, 0, 0);
+    D.zone = zone0(); D.new_mode = -1; D.have = 0; settle(); set_drone(); say(SAY_WORLD, 0, 0);
 }
 static int8_t *slot_of(world_t *w, int m) { return m == MV_KEYS ? &w->keys : m == MV_TWO ? &w->two : m == MV_PAD ? &w->pad : m == MV_DRONE ? &w->drone : m == MV_BASS ? &w->bass : m == MV_GROOVE ? &w->groove : m == MV_TEXTURE ? &w->texture : &w->kit; }
 #define SW_KIT 100

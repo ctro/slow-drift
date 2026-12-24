@@ -9,6 +9,7 @@ go sound node test/sound.js
 go strings node test/strings.js
 go wrong-notes build/test/engine mutes
 go saves build/test/engine sane
+go intro node test/intro.js
 go tape node test/tape.js
 go mono node test/mono.js
 go evolve node test/evolve.js .45 1

@@ -1,6 +1,6 @@
 # Slow Drift
 
-A small world that plays itself, for the M-VAVE FM-1. Every start is somewhere else: a drone, chords, a melody and a soft beat, always changing.
+Generative ambient and lofi firmware for the M-VAVE FM-1. Switch it on and it is already playing: a drone, slow chords, a melody, a soft beat. Every start is somewhere else.
 
 ![Slow Drift on the FM-1's screen: a blue star unfolding on dark green, the world's name, its chords and its scale](docs/card.png)
 
@@ -8,7 +8,7 @@ A small world that plays itself, for the M-VAVE FM-1. Every start is somewhere e
 - [Install it](https://ctro.net/slow-drift/install/) from Chrome or Edge, with the FM-1 on USB
 - [How to play it](https://ctro.net/slow-drift/manual/)
 
-There are 42 kinds of world in six families (water, sky, forest, earth, night, life), each with 999 numbered worlds. All the sound is made in code; there are no samples.
+There are 42 kinds of world in six families (water, sky, forest, earth, night, life), each with 999 numbered worlds: 41,958 in all, every one with a made-up name. All the sound is made in code; there are no samples.
 
 ## Before you install
 
