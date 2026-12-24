@@ -89,8 +89,8 @@ static HOT void v_string(voice_t *v, float *l, float *r, const float *noise)
 
 /* ------------------------------------------------- dirt and the room --- */
 /* tape: soft squash, dull top. sampler: low rate and few bits. amp: lopsided drive, all middle. It listens to how loud the part is. */
-static float grime(int p) { return fclamp(D.w.grit[p] * (1.45f - .9f * D.ks[DK_MOOD]), 0.0f, 1.0f); }
-static float drive(float a) { return (1.0f + 8.0f * a * a + 2.0f * a) * .25f; }
+static FAST float grime(int p) { return fclamp(D.w.grit[p] * (1.45f - .9f * D.ks[DK_MOOD]), 0.0f, 1.0f); }
+static FAST float drive(float a) { return (1.0f + 8.0f * a * a + 2.0f * a) * .25f; }
 /* a new world starts as if it had been playing: left as the last one had them, the first notes come out up to six times too loud */
 static COLD void settle(void) { for (int p = 0; p < DP_N; p++) { float d = drive(grime(p)); D.gm[p].x = .003f; D.gm[p].y = .6f * d * d / (1.0f + d * d); } }
 static HOT void dirty(int p, float *l, float *r, int h)   /* h: these come at half rate */
