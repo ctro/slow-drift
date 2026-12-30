@@ -88,7 +88,7 @@ static void load(void)
 /* the voice's switch and volume, in a place of their own: the saved worlds keep their shape */
 #define VOICE_MAGIC 0x34434F56u          /* "VOC4": a new number starts everyone from the defaults */
 static struct { struct { uint32_t magic; int32_t on; float level; int32_t tongue; } k; uint32_t moved; int used; } vo;
-static void voice_load(void) { if (plat_store_load(OBJ_VOICE, &vo.k, sizeof vo.k) != (int)sizeof vo.k || vo.k.magic != VOICE_MAGIC || vo.k.tongue < 0 || vo.k.tongue > 2 || !(vo.k.level >= 0.0f && vo.k.level <= 1.0f)) { vo.k.magic = VOICE_MAGIC; vo.k.on = 0; vo.k.level = .15f; vo.k.tongue = 0; } vo.k.on = vo.k.on != 0; vo.moved = 0; }
+static void voice_load(void) { if (plat_store_load(OBJ_VOICE, &vo.k, sizeof vo.k) != (int)sizeof vo.k || vo.k.magic != VOICE_MAGIC || vo.k.tongue < 0 || vo.k.tongue > 2 || !(vo.k.level >= 0.0f && vo.k.level <= 1.0f)) { vo.k.magic = VOICE_MAGIC; vo.k.on = 0; vo.k.level = .4f; vo.k.tongue = 0; } vo.k.on = vo.k.on != 0; vo.moved = 0; }
 void app_init(void)
 {
     static const float M[MK_N] = {.35f, .88f, .62f, .5f, .15f, .5f};

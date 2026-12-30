@@ -110,7 +110,7 @@ static HOT void vx_play(float (*bus)[CH], float far)
 }
 /* the volume, in even steps to the ear, against the music: 17 LU under it at .15, 12 at .3, 6 at .5, level with it at .7, 10 over at 1; nothing at 0. The music steps back only from .2 up */
 static COLD void vx_volume(float level) { VX.level = level; VX.gain = fm_exp2f(5.316f * level - 4.369f) * fclamp(level * 20.0f, 0.0f, 1.0f); }
-static COLD void vx_init(void) { memset(&VX, 0, sizeof VX); memset(VX.recent, -1, sizeof VX.recent); VX.said = -1; vx_volume(.15f); VX.room = 1.0f; VX.wait = 30.0f; VX.ci = -1; VX.rs = D.rn ^ 0xD4A24u; }
+static COLD void vx_init(void) { memset(&VX, 0, sizeof VX); memset(VX.recent, -1, sizeof VX.recent); VX.said = -1; vx_volume(.4f); VX.room = 1.0f; VX.wait = 30.0f; VX.ci = -1; VX.rs = D.rn ^ 0xD4A24u; }
 void drift_lesson(void) { VX.ask = 1; }                  /* a saying now, if it is silent */
 void drift_voice(int on, float level, int tongue) { VX.off = !on; vx_volume(level); VX.tongue = tongue; }      /* tongue: 0 Pali, 1 English, 2 both */
 int drift_reciting(void) { return VX.on; }
