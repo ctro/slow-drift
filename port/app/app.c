@@ -4,6 +4,7 @@
  *   K1 light   K2 complexity   K3 beat   K4 evolution
  *   biggest change first: SELECT the kind of world   PRESETS another world of that kind   ALGORITHM the drum pattern
  *   PLAY pause   HOME a new world   ARP back to the last one   SAVE keep this one
+ *   REC rolls the dice: K1 to K4 land anywhere, the world stays
  *   SEL steps through the saved worlds; SAVE held on a saved one deletes it
  *   OCT- OCT+ the melody down or up, two octaves each way   FX the mono delay over the world, and off again
  *   with FX on: K1 to K4 wobble speed, filter, delay time, feedback; SELECT wobble depth, PRESETS dry or echo, ALGORITHM the wobble's shape; keys the ribbon
@@ -21,7 +22,7 @@ _Static_assert(sizeof set <= PLAT_STORE_MAX, "too many saved worlds for one stor
 
 static struct {
     char msg[2][28]; uint32_t touched, msg_until, keys, btn, save_t, k_moved, want_t, knob_until, count; int knob, at, saving, playing, want, kind, num, counted, noted[12]; float k[DK_N]; keep_t last; int have_last; uint32_t ago[12];
-    float frame; char p_title[20], p_sub[40]; int p_val, oct; int bells, kicks, evolves, refused; int fx, ghost, square, mhot, finger, moct; float mk[MK_N];
+    float frame; char p_title[20], p_sub[40]; int p_val, oct; int bells, kicks, evolves, refused, rolls; uint32_t dice; int fx, ghost, square, mhot, finger, moct; float mk[MK_N];
 } ui;
 
 /* --------------------------------------------------------------- audio --- */
@@ -66,6 +67,7 @@ void app_say(const char *a, const char *b)
 /* what you did is answered in a panel; what the music does by itself is said quietly over the picture (app_say) */
 static void tell(const char *title, const char *sub, int val) { ui.p_title[0] = ui.p_sub[0] = 0; cat(ui.p_title, title, sizeof ui.p_title); cat(ui.p_sub, sub, sizeof ui.p_sub); ui.p_val = val; ui.knob_until = plat_ms() + 1800u;
     if (ann_on() && val < 0) { char t[64] = ""; cat(t, title, sizeof t); cat(t, " ", sizeof t); cat(t, sub, sizeof t); ann_say(t, 0, ANN_NOW); } }
+#define DICE -2                          /* the panel shows all four knobs */
 static void answer(const char *a, const char *b) { tell(a, b, -1); }
 static void world_name(const world_t *w, char *t, uint32_t max) { char n[24]; name_world(w->art, n); t[0] = 0; cat(t, n, max); }
 static void chord_name(const chord_t *c, char *t, uint32_t max) { t[0] = 0; cat(t, name_note(c->b % 12), max); if (c->minor) cat(t, "m", max); cat(t, c->maj ? "maj7" : "7", max); }
@@ -83,13 +85,17 @@ static void load(void)
     if (!ok) { memset(&set, 0, sizeof set); set.magic = SET_MAGIC; memcpy(set.k, K, sizeof K); }
     for (i = 0; i < DK_N; i++) { ui.k[i] = set.k[i] >= 0.0f && set.k[i] <= 1.0f ? set.k[i] : K[i]; }
 }
+/* the voice's switch and volume, in a place of their own: the saved worlds keep their shape */
+#define VOICE_MAGIC 0x34434F56u          /* "VOC4": a new number starts everyone from the defaults */
+static struct { struct { uint32_t magic; int32_t on; float level; int32_t tongue; } k; uint32_t moved; int used; } vo;
+static void voice_load(void) { if (plat_store_load(OBJ_VOICE, &vo.k, sizeof vo.k) != (int)sizeof vo.k || vo.k.magic != VOICE_MAGIC || vo.k.tongue < 0 || vo.k.tongue > 2 || !(vo.k.level >= 0.0f && vo.k.level <= 1.0f)) { vo.k.magic = VOICE_MAGIC; vo.k.on = 0; vo.k.level = .15f; vo.k.tongue = 0; } vo.k.on = vo.k.on != 0; vo.moved = 0; }
 void app_init(void)
 {
     static const float M[MK_N] = {.35f, .88f, .62f, .5f, .15f, .5f};
-    load(); ui.at = ui.finger = ui.mhot = -1; memcpy(ui.mk, M, sizeof M);
+    voice_load(); load(); ui.at = ui.finger = ui.mhot = -1; memcpy(ui.mk, M, sizeof M);
     if (plat_store_load(OBJ_COUNT, &ui.count, sizeof ui.count) != (int)sizeof ui.count) ui.count = 0;
     drift_init(ui.count * 2654435761u + 0x51F15EEDu);        /* every power-on is somewhere else */
-    knobs(ui.k); cores = plat_cpu2_set(1) == 0 ? 2 : 1;
+    drift_voice(vo.k.on, vo.k.level, vo.k.tongue); knobs(ui.k); cores = plat_cpu2_set(1) == 0 ? 2 : 1;
     if (cores == 2) drift_parallel(run2, wait2);
 #ifndef PLAT_HOST
     drift_voices(hot.cap);                                   /* few at first; more as the guard finds room */
@@ -104,6 +110,7 @@ void app_init(void)
 /* ------------------------------------------------------------ controls --- */
 static const char *const KNOB[DK_N] = {"Beat", "Complexity", "Light", "Evolution"};
 static const uint8_t ORDER[DK_N] = {DK_MOOD, DK_BUSY, DK_BEAT, DK_DRIFT};   /* K1 to K4, left to right */
+static const char *const BRIEF[DK_N] = {"Light", "Complex", "Beat", "Evolve"};   /* the same four, small */
 /* what a turn does to the music, in words: five steps along each knob */
 static const char *const FEEL[DK_N][5] = {
     {"no beat", "a faint pulse", "soft beat", "steady beat", "beat up front"}, {"one thing at a time", "sparse", "flowing", "full", "everyone plays"},
@@ -134,12 +141,20 @@ static void mono_input(uint32_t keys)    /* the newest key is where the finger i
     if (ui.finger < 0) for (k = 0; k < NKEYS; k++) if (keys >> k & 1u) ui.finger = (int)k;
     if (ui.finger != was) drift_mono_note(ui.finger < 0 ? -1 : RIB_LOW + mono_place(ui.finger) + 12 * ui.moct);
 }
+/* The knobs turn without end and carry on from wherever the dice left them, so nothing jumps when one is turned after. The sound glides there (drift.c, ks). */
+static void dice(void)
+{
+    uint32_t now = plat_ms(); float k[DK_N]; int i; ui.dice ^= now * 2654435761u + ui.count;
+    for (i = 0; i < DK_N; i++) { ui.dice = ui.dice * 1664525u + 1013904223u; k[i] = (float)((ui.dice >> 16) * 41u >> 16) * .025f; }      /* the steps a turn has, both ends too */
+    knobs(k); ui.rolls++; ui.k_moved = now | 1u; pic.kick = 1.0f; tell("Dice", "four new knobs", DICE);
+}
 static void press(uint32_t b)
 {
     char t[28], u[28]; int i;
     switch (b) {
     case B_PLAY: ui.playing = !ui.playing; drift_play(ui.playing); answer(ui.playing ? "Playing" : "Resting", ""); break;
     case B_FX: ui.fx = !ui.fx; ui.finger = -1; ui.mhot = -1; drift_mono(ui.fx); ui.knob_until = 0; if (ui.fx) tell("", "echo over the world", -1); break;
+    case B_REC: dice(); break;
     case B_HOME: leave(); drift_go(-1, 0); start(); ui.at = -1; break;
     case B_ARP: if (!ui.have_last) answer("Nothing before", "this is the first world"); else { keep_t to = ui.last; leave(); visit(&to); ui.at = -1; answer("Back", ""); } break;
     case B_OCTDN: case B_OCTUP:
@@ -169,9 +184,21 @@ static void save_hold(void)
     world_name(&set.s[ui.at].w, t, sizeof t); for (i = (uint32_t)ui.at; i + 1u < set.n; i++) set.s[i] = set.s[i + 1u];
     set.n--; ui.at = -1; answer(keep_all() ? "Deleted" : "Not deleted", t);
 }
+/* not in the guide. SEQ: the voice on (it says something at once) or off. Held while one of the four knobs turns: how loud; while SELECT turns: Pali, English or both */
+static void voice_input(uint32_t btn, uint32_t now)
+{
+    static const char *const HOW[5] = {"a whisper", "below the music", "in the room", "close by", "out front"}; static const char *const TONGUE[3] = {"Pali", "English", "Pali and English"}; int32_t e = 0, s = 0; int held = btn >> B_SEQ & 1u, was = ui.btn >> B_SEQ & 1u, i;
+    if (held && !was) vo.used = 0;
+    if (held) { for (i = 0; i < 4; i++) e += turned((int)EN_K1 + i); s = turned(EN_SELECT); }
+    if (s) { vo.used = 1; vo.k.tongue = iclamp_(vo.k.tongue + (s > 0 ? 1 : -1), 0, 2); vo.k.on = 1; drift_voice(1, vo.k.level, vo.k.tongue); drift_lesson(); vo.moved = now | 1u; tell("Voice", TONGUE[vo.k.tongue], -1); }
+    if (e) { vo.used = 1; vo.k.level = fm_clampf(vo.k.level + (float)e * .025f, 0.0f, 1.0f); vo.k.on = 1; drift_voice(1, vo.k.level, vo.k.tongue); drift_lesson(); vo.moved = now | 1u; tell("Voice", HOW[(int)fm_minf(4.0f, vo.k.level * 5.0f)], (int)(vo.k.level * 220.0f + .5f)); }
+    if (!held && was && !vo.used) { vo.k.on = !vo.k.on; drift_voice(vo.k.on, vo.k.level, vo.k.tongue); if (vo.k.on) { start(); drift_lesson(); } vo.moved = now | 1u; answer(vo.k.on ? "Voice on" : "Voice off", ""); }
+    if (vo.moved && (int32_t)(now - vo.moved) > 5000) { vo.moved = 0; plat_store_save(OBJ_VOICE, &vo.k, sizeof vo.k); }      /* remembered once left alone */
+}
 static void input(void)
 {
     uint32_t keys = plat_keys(), btn = plat_buttons(), now = plat_ms(), k; int32_t e; char t[28]; const world_t *w = drift_world();
+    voice_input(btn, now);
     if (ui.fx) mono_input(keys);
     else for (k = 0; k < NKEYS; k++) if ((keys >> k & 1u) && !(ui.keys >> k & 1u)) drift_key((int)(53u + k) % 12);
     if (ui.ghost && (keys & ~ui.keys || btn & ~ui.btn)) ghost(0);
@@ -202,8 +229,8 @@ static void health(char *t, uint32_t max)
     t[0] = 0; cat(t, "Load ", max); num(t, (int)plat_cpu_pct(), max); cat(t, " top ", max); num(t, peak_pct, max); cat(t, " late ", max); num(t, (int)plat_xruns(), max);
     cat(t, " cores ", max); num(t, plat_cpu2_on() ? 2 : 1, max); cat(t, " rests ", max); num(t, (int)hot.rests, max); cat(t, " worst ", max); num(t, (int)(hot.top / PLAT_TICKS_PER_US), max); hot.top = 0;
     cat(t, " frame ", max); num(t, (int)ui.frame, max); cat(t, "ms cap ", max); num(t, hot.cap, max); cat(t, " of ", max); num(t, drift_sounding(), max);
-    { static const char *const W[4] = {" voices ", " drums ", " waiting ", " fx "}; static uint32_t was; uint32_t now = plat_ms(), ms = now - was + 1u; was = now;
-      for (int i = 0; i < 4; i++) { cat(t, W[i], max); num(t, (int)(drift_spent(i) / (PLAT_TICKS_PER_US * 10u) / ms), max); } }
+    { static const char *const W[5] = {" voices ", " drums ", " waiting ", " fx ", " speech "}; static uint32_t was; uint32_t now = plat_ms(), ms = now - was + 1u; was = now;
+      for (int i = 0; i < 5; i++) { cat(t, W[i], max); num(t, (int)(i == 4 ? drift_spent(i) * 10u / PLAT_TICKS_PER_US / ms : drift_spent(i) / (PLAT_TICKS_PER_US * 10u) / ms), max); } }
 }
 static void speak(void)
 {
@@ -216,7 +243,7 @@ static void speak(void)
 #elif defined(__wasm__)
       h[0] = 0;                                    /* on the web a person reads this */
 #else
-      health(h, 150);
+      health(h, 180);
 #endif
       cat(t, h, sizeof t); } peak_pct = 0; ann_say(t, 0, ANN_NOW);
 }
@@ -251,8 +278,8 @@ static void lights(void)                 /* the chord lit, what the next one add
     if (!ui.playing) { on = mid = 0; }
     if (ui.fx && ui.finger >= 0) { on = 1u << ui.finger; }
     /* a button that does something is half lit, one that is switched on fully, the rest dark (the plain glow is under 2%: too faint by day) */
-    plat_lights((ui.playing ? 1u << B_PLAY : 0u) | (ui.fx ? 1u << B_FX : 0u) | (ui.at >= 0 ? 1u << B_SAVE | 1u << B_SEL : 0u) | (ui.oct > 0 ? 1u << B_OCTUP : ui.oct < 0 ? 1u << B_OCTDN : 0u), on, 0, dim, 2);
-    plat_lights_mid(1u << B_PLAY | 1u << B_HOME | 1u << B_SAVE | 1u << B_SEL | 1u << B_FX | 1u << B_OCTDN | 1u << B_OCTUP | (ui.have_last ? 1u << B_ARP : 0u), mid);
+    plat_lights((ui.playing ? 1u << B_PLAY : 0u) | (vo.k.on ? 1u << B_SEQ : 0u) | (ui.fx ? 1u << B_FX : 0u) | (ui.at >= 0 ? 1u << B_SAVE | 1u << B_SEL : 0u) | (ui.oct > 0 ? 1u << B_OCTUP : ui.oct < 0 ? 1u << B_OCTDN : 0u), on, 0, dim, 2);
+    plat_lights_mid(1u << B_PLAY | 1u << B_HOME | 1u << B_SAVE | 1u << B_SEL | 1u << B_FX | 1u << B_OCTDN | 1u << B_OCTUP | 1u << B_REC | (ui.have_last ? 1u << B_ARP : 0u), mid);
 }
 
 /* -------------------------------------------------------------- screen --- */
@@ -264,7 +291,9 @@ static void words(int32_t top)           /* what is written over the picture, fo
     else { chord_name(drift_chord(), t, sizeof t); cv_text(230 - text_w(&FONT_B, t), 8, &FONT_B, t, ink); { char nm[24]; world_name(w, nm, sizeof nm); cv_text(10, 11, &FONT_XS, nm, soft); } if (drift_chorus() >= 0) cv_text(10, 30, &FONT_XS, drift_chorus() ? "Chorus" : "Verse", soft); if (drift_next(&nx)) { chord_name(&nx, t, sizeof t); cv_text(230 - text_w(&FONT_XS, t), 30, &FONT_XS, t, soft); } }
     if (now < ui.knob_until) {                               /* a panel, big enough to read from where you play */
         uint16_t back = pic.dark ? RGB(28, 22, 26) : RGB(255, 248, 238), fore = pic.dark ? RGB(255, 246, 234) : RGB(40, 30, 34);
-        cv_rect(0, 158, 240, 82, back); cv_text(10, 164, &FONT_L, ui.p_title, fore); cv_text(10, ui.p_val >= 0 ? 200 : 206, &FONT_B, ui.p_sub, pic.dark ? pic.ring : pic.core);
+        cv_rect(0, 158, 240, 82, back); cv_text(10, 164, &FONT_L, ui.p_title, fore);
+        if (ui.p_val == DICE) for (i = 0; i < DK_N; i++) { int k = ORDER[i]; x = 10 + 57 * i; cv_text(x, 206, &FONT_XS, BRIEF[i], pic.dark ? pic.ring : pic.core); cv_rect(x, 229, 49, 5, pic.soft); cv_rect(x, 226, (int32_t)(ui.k[k] * 49.0f + .5f), 11, fore); }
+        else cv_text(10, ui.p_val >= 0 ? 200 : 206, &FONT_B, ui.p_sub, pic.dark ? pic.ring : pic.core);
         if (ui.p_val >= 0) { cv_rect(10, 229, 220, 5, pic.soft); cv_rect(10, 226, ui.p_val, 11, fore); } }
     else { t[0] = 0; cat(t, name_note(w->root), sizeof t); cat(t, " ", sizeof t); cat(t, name_mode(w->mode), sizeof t); cv_text(10, 218, &FONT_XS, t, soft); if (!ui.playing) { x = 230 - text_w(&FONT_XS, "Resting"); cv_text(x, 218, &FONT_XS, "Resting", soft); }
         i = (int32_t)(drift_progress() * 240.0f); cv_rect(0, 237, i, 3, soft); }
@@ -287,8 +316,8 @@ int app_expect(const char *what, int *got)
 {
     const world_t *w = drift_world();
 #define IS(n, v) if (!strcmp(what, n)) { *got = (int)(v); return 1; }
-    IS("kind", w->kind) IS("num", w->num) IS("groove", w->groove) IS("off", w->noff) IS("playing", ui.playing) IS("saved", set.n) IS("at", ui.at) IS("oct", ui.oct) IS("bells", ui.bells) IS("kicks", ui.kicks) IS("evolves", ui.evolves) IS("refused", ui.refused)
-    IS("beat", ui.k[DK_BEAT] * 100.0f + .5f) IS("complexity", ui.k[DK_BUSY] * 100.0f + .5f) IS("light", ui.k[DK_MOOD] * 100.0f + .5f) IS("evolution", ui.k[DK_DRIFT] * 100.0f + .5f) IS("cores", cores) IS("fx", ui.fx) IS("ghost", ui.ghost) IS("feedback", ui.mk[MK_FEED] * 100.0f + .5f) IS("finger", ui.finger) IS("root", w->root) IS("mode", w->mode)
+    IS("kind", w->kind) IS("num", w->num) IS("groove", w->groove) IS("off", w->noff) IS("playing", ui.playing) IS("saved", set.n) IS("at", ui.at) IS("oct", ui.oct) IS("bells", ui.bells) IS("kicks", ui.kicks) IS("evolves", ui.evolves) IS("refused", ui.refused) IS("rolls", ui.rolls)
+    IS("beat", ui.k[DK_BEAT] * 100.0f + .5f) IS("complexity", ui.k[DK_BUSY] * 100.0f + .5f) IS("light", ui.k[DK_MOOD] * 100.0f + .5f) IS("evolution", ui.k[DK_DRIFT] * 100.0f + .5f) IS("cores", cores) IS("fx", ui.fx) IS("ghost", ui.ghost) IS("reciting", drift_reciting()) IS("voice", vo.k.on) IS("tongue", vo.k.tongue) IS("volume", vo.k.level * 100.0f + .5f) IS("feedback", ui.mk[MK_FEED] * 100.0f + .5f) IS("finger", ui.finger) IS("root", w->root) IS("mode", w->mode)
 #undef IS
     return 0;
 }

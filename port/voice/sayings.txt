@@ -1,0 +1,85 @@
+# What the voice says. Plain text: add to it, take away, any length. A blank line ends a saying; a line starting with # says where it is from.
+# The words are the translators' own, all in the public domain; a clause in their brackets is left out or read plainly.
+# Dhammapada: F. Max Müller, 1881 (Gutenberg 2017). Tao Te Ching: James Legge, 1891 (Gutenberg 216). Gospel of Buddha: Paul Carus, 1894 (Gutenberg 35895).
+# A word the voice does not know stops the build and is named: put it in words.txt.
+
+# ---- a few words
+# Tao Te Ching 15
+Let it be still, and it will gradually become clear.
+
+# Dhammapada 327
+Watch your thoughts.
+
+# Dhammapada 277
+All created things perish.
+
+# Dhammapada 5
+Hatred ceases by love.
+
+# Tao Te Ching 6
+The valley spirit dies not.
+
+# Gospel of Buddha 93
+Be ye lamps unto yourselves.
+
+# Tao Te Ching 45
+Being still overcomes heat.
+
+# ---- a sentence
+# Tao Te Ching 8
+The highest excellence is like that of water.
+
+# Tao Te Ching 64
+The journey of a thousand li commenced with a single step.
+
+# Dhammapada 5
+For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.
+
+# Dhammapada 81
+As a solid rock is not shaken by the wind, wise people falter not amidst blame and praise.
+
+# Dhammapada 82
+Wise people, after they have listened to the laws, become serene, like a deep, smooth, and still lake.
+
+# Dhammapada 49
+As the bee collects nectar and departs without injuring the flower, or its colour or scent, so let a sage dwell in his village.
+
+# Dhammapada 170
+Look upon the world as a bubble, look upon it as a mirage.
+
+# Dhammapada 285
+Cut out the love of self, like an autumn lotus, with thy hand! Cherish the road of peace.
+
+# Dhammapada 223
+Let a man overcome anger by love, let him overcome evil by good.
+
+# Tao Te Ching 33
+He who knows other men is discerning; he who knows himself is intelligent.
+
+# ---- a few sentences and more
+# Dhammapada 122
+Let no man think lightly of good, saying in his heart, It will not come nigh unto me. Even by the falling of water-drops a water-pot is filled; the wise man becomes full of good, even if he gather it little by little.
+
+# Dhammapada 2
+All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with a pure thought, happiness follows him, like a shadow that never leaves him.
+
+# Dhammapada 197 to 200
+Let us live happily then, not hating those who hate us! among men who hate us let us dwell free from hatred!
+Let us live happily then, free from greed among the greedy!
+Let us live happily then, though we call nothing our own! We shall be like the bright gods, feeding on happiness!
+
+# Tao Te Ching 15
+Who can make the muddy water clear? Let it be still, and it will gradually become clear. Who can secure the condition of rest? Let movement go on, and the condition of rest will gradually arise.
+
+# Tao Te Ching 11
+The thirty spokes unite in the one nave; but it is on the empty space, that the use of the wheel depends.
+Clay is fashioned into vessels; but it is on their empty hollowness, that their use depends.
+The door and windows are cut out to form an apartment; but it is on the empty space, that its use depends.
+
+# Tao Te Ching 76 and 78
+Man at his birth is supple and weak; at his death, firm and strong. Trees and plants, in their early growth, are soft and brittle; at their death, dry and withered.
+There is nothing in the world more soft and weak than water, and yet for attacking things that are firm and strong there is nothing that can take precedence of it.
+Every one in the world knows that the soft overcomes the hard, and the weak the strong.
+
+# Tao Te Ching 47
+Without going outside his door, one understands under the sky; without looking out from his window, one sees the Tao of Heaven. The farther that one goes out, the less he knows.

@@ -1,0 +1,50 @@
+# The voice in the simulator. Hidden: off and quiet until SEQ. SEQ is its switch, SEQ with a knob its volume, with SELECT its language; all come back after a restart; a new world silences it; once on it speaks by itself
+wait 2500
+expect voice 0
+expect volume 15
+expect tongue 0
+wait 32000
+expect reciting 0
+tap SEQ
+wait 1000
+expect voice 1
+expect reciting 1
+shot voice-on.png
+press SEQ
+turn K1 14
+wait 200
+shot voice-volume.png
+release SEQ
+wait 300
+expect voice 1
+expect volume 50
+expect light 50
+press SEQ
+turn SELECT 1
+wait 200
+shot voice-tongue.png
+release SEQ
+wait 300
+expect tongue 1
+expect voice 1
+wait 1500
+expect reciting 1
+wait 6000
+reboot
+wait 2500
+expect voice 1
+expect volume 50
+expect tongue 1
+tap SEQ
+wait 1000
+expect voice 0
+expect reciting 0
+tap SEQ
+wait 1000
+expect reciting 1
+tap HOME
+wait 2500
+expect reciting 0
+expect voice 1
+wait 27000
+expect reciting 1

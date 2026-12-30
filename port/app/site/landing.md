@@ -6,7 +6,7 @@ It started without you.
 
 Switch on an M-VAVE FM-1 with Slow Drift inside and a world is already going: a drone, some slow chords, perhaps a panpipe. It has a name, like Rorone or Serola Selen. Nobody chose it.
 
-Leave it alone and in a minute or two something shifts. Four knobs lean on it: Light, Complexity, Beat and Evolution. Try the FX button with the volume down first.
+Leave it alone and in a minute or two something shifts. Four knobs lean on it: Light, Complexity, Beat and Evolution. Try the FX button with the volume down first. SEQ stays dark. Press it anyway.
 
 There are 41,958 worlds. At a minute each, that is twenty-nine days.
 

@@ -16,6 +16,7 @@ jobs:
         git submodule update --init --recursive
         sudo apt-get install -y -qq libfribidi0
         node port/gen_tables.js
+        python3 port/voice/voice.py
         git diff --exit-code
         python3 vendor/fm1-base/tools/build.py port/app --release "${GITHUB_REF_NAME#v}"
         mkdir -p build/release

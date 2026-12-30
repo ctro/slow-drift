@@ -31,8 +31,10 @@ Slow Drift starts somewhere new every time you switch it on. Leave it alone, or 
 | PLAY | play or rest |
 | HOME | somewhere new |
 | ARP | back to the world before |
+| REC | roll the dice: four new knob settings, the same world |
 | SAVE, SEL | keep a world; step through the kept ones |
 | FX | the delay, on and off |
+| SEQ | dark, but not idle |
 
 The screen says what a knob is doing while you turn it. Lit keys are the notes of the chord.
 
@@ -57,6 +59,8 @@ Turning K3 stretches and bends whatever is in the echo.
 ## 3. Keeping worlds
 
 Tap SAVE to keep the world you hear, with its knobs. There is room for 16. SEL steps through them. To delete one, step to it and hold SAVE.
+
+SEQ has no light of its own. Press it once and wait for the beat. Held down, it lends itself to the four knobs, and to SELECT.
 
 ## 4. Installing and leaving
 

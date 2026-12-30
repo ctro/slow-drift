@@ -1,0 +1,44 @@
+# REC rolls the four knobs and leaves the world alone; a knob turned after carries on from where the dice left it
+wait 2500
+turn SELECT 1
+wait 2500
+turn PRESET 5
+wait 2500
+expect kind 14
+expect num 892
+expect light 50
+tap REC
+wait 150
+shot dice.png
+expect rolls 1
+expect kind 14
+expect num 892
+expect light 58
+expect complexity 38
+expect beat 48
+expect evolution 85
+turn K1 2
+expect light 62
+wait 3000
+tap REC
+wait 150
+expect light 58
+expect complexity 13
+expect beat 95
+expect evolution 100
+shot dice2.png
+tap FX
+wait 100
+expect feedback 50
+tap REC
+wait 150
+shot dicefx.png
+expect rolls 3
+expect feedback 50
+expect fx 1
+tap FX
+wait 21000
+expect light 68
+reboot
+wait 2500
+expect light 68

@@ -58,7 +58,7 @@ typedef struct { volatile int on, gate, square; volatile float k[MK_N], to; floa
 
 static DRIFT_BIG struct {
     uint32_t rs, rf, rn, rx; float bus[2][8][CH], ral, rar, rn1, rn2, ro1, ro2, fx_t1, fx_t2, fx_td, fx_duck, fx_far, *fx_l, *fx_r; int now; float k[DK_N], ks[DK_N]; world_t w, next; int pending, playing, have, voiced; int8_t recent[8];
-    uint32_t spent[4]; int oct, voices, most, cap, step, ci, cycle, cycles, fresh, zone, new_mode, home, bn, duet, nq, nd, old_keys, old_pad, old_kit; float to_step, morph, beat, beat_to, fade, fade_to, duck;
+    uint32_t spent[5]; int oct, voices, most, cap, step, ci, cycle, cycles, fresh, zone, new_mode, home, bn, duet, nq, nd, old_keys, old_pad, old_kit; float to_step, morph, beat, beat_to, fade, fade_to, duck;
     chord_t ch; uint8_t vc[4]; beat_t pat, goal; qev_t q[QS], spill;
     voice_t v[NV]; voice_t *str_of[NSTR]; drum_t d[NDRUM]; grime_t gm[DP_N]; room_t wd[3]; tape_t tp;
     float ph[8], tex[4], s[24], et, f1, f2, h1, h2, e1, e2, p1, p2, eal, ear, wd0, lp[8]; int wi, ei, rvi[8], rve[8]; uint16_t api[8];
@@ -92,6 +92,7 @@ static DRIFT_BIG float SINT[1025];
 /* a sine from a table, for sound: x in turns, down to -8 */
 static FAST float tab_sin(float x) { float y = (x + 8.0f) * 1024.0f, f; int i = (int)y; const float *p; f = y - (float)i; p = &SINT[i & 1023]; return p[0] + (p[1] - p[0]) * f; }
 #include "sound.h"
+#include "voice.h"
 #ifdef DRIFT_BENCH
 static void bench(void);
 #endif
@@ -163,7 +164,7 @@ static HOT void mix(int o)
         if (!D.any[o][0][p] && !D.any[o][1][p]) continue;
         if (D.any[o][1][p]) { const float *l2 = h ? D.hb[o][1][p][0] : D.vb[o][1][0], *r2 = h ? D.hb[o][1][p][1] : D.vb[o][1][1]; for (i = 0; i < n; i++) { l[i] += l2[i]; r[i] += r2[i]; } }
         dirty(p, l, r, h); if (p != DP_BASS) widen(p == DP_DRONE ? 2 : p, p == DP_KEYS, l, r, h);
-        g = PART(p) * LEV[p] * D.fade * (p == DP_KEYS ? STY[w->style] * (1.0f - .12f * D.ks[DK_BUSY]) : p == DP_BASS ? BLV[w->bass] : p == DP_PAD ? duck * (1.0f + .22f * td * t1) : duck * (1.0f - .25f * td * t2));
+        g = PART(p) * LEV[p] * VX.room * D.fade * (p == DP_KEYS ? STY[w->style] * (1.0f - .12f * D.ks[DK_BUSY]) : p == DP_BASS ? BLV[w->bass] : p == DP_PAD ? duck * (1.0f + .22f * td * t1) : duck * (1.0f - .25f * td * t2));
         dry = g * (p == DP_BASS ? 1.0f : 1.0f - .62f * far * far); rs = g * SEND_R[p] * (.02f + 3.0f * far);
         if (h) { float *ol = p == DP_BASS ? hr2[0] : hl[0], *o2 = p == DP_BASS ? hr2[1] : hl[1]; for (i = 0; i < n; i++) { float x = l[i]; ol[i] += x * dry; hv[0][i] += x * rs; } for (i = 0; i < n; i++) { float y = r[i]; o2[i] += y * dry; hv[1][i] += y * rs; } }
         else { float es = g * .4f * (.03f + 1.9f * far); for (i = 0; i < n; i++) { float x = l[i]; bus[0][i] += x * dry; bus[4][i] += x * es; bus[6][i] += x * rs; } for (i = 0; i < n; i++) { float y = r[i]; bus[1][i] += y * dry; bus[5][i] += y * es; bus[7][i] += y * rs; } }
@@ -205,6 +206,8 @@ static HOT void chunk(float *L, float *R)
     c1 = NOW(); D.spent[0] += c1 - c0; c0 = c1;
     if (D.nd) { float a[CH], b[CH]; zero(a, sizeof a); zero(b, sizeof b); drums(a, b, bus[6], bus[7], D.nz, far); dirty(DP_DRUM, a, b, 0); for (i = 0; i < CH; i++) { bus[2][i] += a[i] * PART(DP_DRUM); bus[3][i] += b[i] * PART(DP_DRUM); } }
     c1 = NOW(); D.spent[1] += c1 - c0; c0 = c1;
+    CALL(vx_turn)(); if (VX.on) vx_play(bus, far);
+    c1 = NOW(); D.spent[4] += c1 - c0; c0 = c1;
     if (!on2 || D.wait2() != 0) helper(1);
     c1 = NOW(); D.spent[2] += c1 - c0;
 }
@@ -219,7 +222,7 @@ void drift_init(uint32_t seed)
     for (i = 0; i < 8; i++) { D.rvi[i] = at; at += LINE_N8[i]; D.rve[i] = at; }
     { static const float M[MK_N] = {.35f, .88f, .62f, .5f, .15f, .5f}; for (i = 0; i < MK_N; i++) D.mo.k[i] = D.mo.s[i] = M[i]; D.mo.note = D.mo.to = 60.0f; }
     for (i = 0; i <= 1024; i++) SINT[i] = fm_sin_turns((float)i * (1.0f / 1024.0f));
-    fast_init();
+    fast_init(); vx_init();
     roll(&D.w, -1, 0); begin();
 #ifdef DRIFT_BENCH
     bench();

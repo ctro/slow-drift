@@ -10,8 +10,8 @@
 #define APP_BLOCK 256u
 #define APP_CANVAS_PX (240u * 48u)       /* the screen is drawn in five strips: the engine needs the memory */
 
-enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_COUNT, OBJ_NOBJ };   /* saved worlds and knobs; the panel's own; power-ons */
-#define APP_STORE_MAP {0xFC000u, 0xDC000u, 0xDE000u}
+enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_COUNT, OBJ_VOICE, OBJ_NOBJ };   /* saved worlds and knobs; the panel's own; power-ons */
+#define APP_STORE_MAP {0xFC000u, 0xDC000u, 0xDE000u, 0xDA000u}
 
 void app_init(void);
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12);

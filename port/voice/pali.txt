@@ -1,0 +1,94 @@
+# What the voice chants in Pali, the language these were first kept in. Plain text, spelled the scholars' way: no word list, it is read as it is written.
+# A blank line ends a saying; a comma or a line's end is a breath. Lines starting with # say where it is from and roughly what it means.
+# Text: SuttaCentral's Mahasangiti edition (github.com/suttacentral/bilara-data, root/pli/ms), copied, quotation marks left out. Meanings: Max Müller, 1881, for the Dhammapada; otherwise in our own words.
+
+# ---- a few words
+# Dhammapada 277. All created things perish.
+Sabbe saṅkhārā aniccā.
+
+# Sutta Nipata 1.8, the Metta Sutta. May all beings be happy in themselves.
+Sabbasattā bhavantu sukhitattā.
+
+# Digha Nikaya 16, the Buddha's last words. Conditioned things pass away; carry on with care.
+Vayadhammā saṅkhārā, appamādena sampādetha.
+
+# Digha Nikaya 16. Live as islands to yourselves, a refuge to yourselves, with no other refuge.
+Attadīpā viharatha, attasaraṇā anaññasaraṇā.
+
+# Dhammapada 21. Earnestness is the path of immortality.
+Appamādo amatapadaṁ.
+
+# Dhammapada 354. The gift of the law exceeds all gifts.
+Sabbadānaṁ dhammadānaṁ jināti.
+
+# Dhammapada 204. Nirvana, the highest happiness.
+Nibbānaṁ paramaṁ sukhaṁ.
+
+# ---- a verse
+# Khuddakapatha 1. I go to the Buddha for refuge, to the teaching, to the community.
+Buddhaṁ saraṇaṁ gacchāmi, Dhammaṁ saraṇaṁ gacchāmi, Saṅghaṁ saraṇaṁ gacchāmi.
+
+# Dhammapada 5. For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.
+Na hi verena verāni, sammantīdha kudācanaṁ;
+Averena ca sammanti, esa dhammo sanantano.
+
+# Dhammapada 81. As a solid rock is not shaken by the wind, wise people falter not amidst blame and praise.
+Selo yathā ekaghano, vātena na samīrati;
+Evaṁ nindāpasaṁsāsu, na samiñjanti paṇḍitā.
+
+# Dhammapada 82. Wise people, after they have listened to the laws, become serene, like a deep, smooth, and still lake.
+Yathāpi rahado gambhīro, vippasanno anāvilo;
+Evaṁ dhammāni sutvāna, vippasīdanti paṇḍitā.
+
+# Dhammapada 170. Look upon the world as a bubble, look upon it as a mirage: the king of death does not see him who thus looks down upon the world.
+Yathā pubbuḷakaṁ passe, yathā passe marīcikaṁ;
+Evaṁ lokaṁ avekkhantaṁ, maccurājā na passati.
+
+# Dhammapada 183. Not to commit any sin, to do good, and to purify one's mind, that is the teaching of all the Awakened.
+Sabbapāpassa akaraṇaṁ, kusalassa upasampadā;
+Sacittapariyodapanaṁ, etaṁ buddhāna sāsanaṁ.
+
+# Dhammapada 197. Let us live happily then, not hating those who hate us!
+Susukhaṁ vata jīvāma, verinesu averino;
+Verinesu manussesu, viharāma averino.
+
+# Dhammapada 200. Let us live happily then, though we call nothing our own! We shall be like the bright gods, feeding on happiness!
+Susukhaṁ vata jīvāma, yesaṁ no natthi kiñcanaṁ;
+Pītibhakkhā bhavissāma, devā ābhassarā yathā.
+
+# Dhammapada 223. Let a man overcome anger by love, let him overcome evil by good.
+Akkodhena jine kodhaṁ, asādhuṁ sādhunā jine;
+Jine kadariyaṁ dānena, saccenālikavādinaṁ.
+
+# Dhammapada 368. The Bhikshu who acts with kindness, who is calm in the doctrine of Buddha, will reach the quiet place.
+Mettāvihārī yo bhikkhu, pasanno buddhasāsane;
+Adhigacche padaṁ santaṁ, saṅkhārūpasamaṁ sukhaṁ.
+
+# Dhammapada 372. Without knowledge there is no meditation, without meditation there is no knowledge.
+Natthi jhānaṁ apaññassa, paññā natthi ajhāyato;
+Yamhi jhānañca paññā ca, sa ve nibbānasantike.
+
+# Digha Nikaya 16. All conditioned things are passing, theirs is to rise and fall; having risen they cease; their stilling is happiness.
+Aniccā vata saṅkhārā, uppādavayadhammino;
+Uppajjitvā nirujjhanti, tesaṁ vūpasamo sukho.
+
+# Dhammapada 122. Even by the falling of water-drops a water-pot is filled.
+Udabindunipātena, udakumbhopi pūrati;
+Dhīro pūrati puññassa, thokaṁ thokampi ācinaṁ.
+
+# ---- longer
+# Sutta Nipata 1.8, the Metta Sutta. As a mother would guard her only child with her life, so let the heart be boundless towards all beings; kindness to the whole world, above, below and across, unhindered, without hate or enemy.
+Mātā yathā niyaṁ puttam, āyusā ekaputtamanurakkhe;
+Evampi sabbabhūtesu, mānasaṁ bhāvaye aparimāṇaṁ.
+Mettañca sabbalokasmi, mānasaṁ bhāvaye aparimāṇaṁ;
+Uddhaṁ adho ca tiriyañca, asambādhaṁ averamasapattaṁ.
+
+# Dhammapada 2. All that we are is the result of what we have thought. If a man speaks or acts with a pure thought, happiness follows him, like a shadow that never leaves him.
+Manopubbaṅgamā dhammā, manoseṭṭhā manomayā;
+Manasā ce pasannena, bhāsati vā karoti vā;
+Tato naṁ sukhamanveti, chāyāva anapāyinī.
+
+# Dhammapada 277 to 279. All created things perish; all created things are grief and pain; all forms are unreal: he who knows and sees this becomes passive in pain; this is the way to purity.
+Sabbe saṅkhārā aniccā, yadā paññāya passati; Atha nibbindati dukkhe, esa maggo visuddhiyā.
+Sabbe saṅkhārā dukkhā, yadā paññāya passati; Atha nibbindati dukkhe, esa maggo visuddhiyā.
+Sabbe dhammā anattā, yadā paññāya passati; Atha nibbindati dukkhe, esa maggo visuddhiyā.

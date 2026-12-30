@@ -1,0 +1,292 @@
+# How words sound, in the letters American dictionaries use (ARPAbet). 1 after a vowel: the voice leans on it. No digit: it passes quickly.
+# A word: its sounds. Any order. voice.py names the words that are missing.
+a AH
+above AH B AH1 V
+acts AE1 K T S
+after AE1 F T ER
+all AO1 L
+also AO1 L S OW
+always AO1 L W EY Z
+am AE M
+amidst AH M IH1 D S T
+among AH M AH1 NG
+an AH N
+and AH N D
+anger AE1 NG G ER
+any EH1 N IY
+apartment AH P AA1 R T M AH N T
+are AA R
+arise ER AY1 Z
+as AE Z
+at AE T
+attacking AH T AE1 K IH NG
+autumn AO1 T AH M
+be B IY
+beautiful B Y UW1 T AH F AH L
+become B IH K AH1 M
+becomes B IH K AH1 M Z
+bee B IY1
+being B IY1 IH NG
+birth B ER1 TH
+blame B L EY1 M
+body B AA1 D IY
+breath B R EH1 TH
+bright B R AY1 T
+brittle B R IH1 T AH L
+bubble B AH1 B AH L
+but B AH T
+by B AY
+call K AO1 L
+can K AE N
+cannot K AE1 N AA T
+cease S IY1 S
+ceases S IY1 S IH Z
+cherish CH EH1 R IH SH
+clay K L EY1
+clear K L IH1 R
+collects K AH L EH1 K T S
+colour K AH1 L ER
+come K AH1 M
+commenced K AH M EH1 N S T
+condition K AH N D IH1 SH AH N
+created K R IY EY1 T IH D
+cut K AH1 T
+dark D AA1 R K
+day D EY1
+death D EH1 TH
+deep D IY1 P
+departs D IH P AA1 R T S
+depends D IH P EH1 N D Z
+dies D AY1 Z
+discerning D IH S ER1 N IH NG
+does D AH1 Z
+door D AO1 R
+down D AW1 N
+drops D R AA1 P S
+dry D R AY1
+dwell D W EH1 L
+early ER1 L IY
+earth ER1 TH
+empty EH1 M P T IY
+even IY1 V AH N
+every EH1 V R IY
+evil IY1 V AH L
+excellence EH1 K S AH L AH N S
+falling F AO1 L IH NG
+falter F AO1 L T ER
+farther F AA1 R DH ER
+fashioned F AE1 SH AH N D
+fear F IH1 R
+feeding F IY1 D IH NG
+filled F IH1 L D
+firm F ER1 M
+flower F L AW1 ER
+follows F AA1 L OW Z
+for F AO R
+form F AO1 R M
+founded F AW1 N D IH D
+free F R IY1
+from F R AH M
+full F UH1 L
+gather G AE1 DH ER
+gentle JH EH1 N T AH L
+gift G IH1 F T
+give G IH1 V
+go G OW1
+gods G AA1 D Z
+goes G OW1 Z
+going G OW1 IH NG
+good G UH1 D
+gradually G R AE1 JH UW AH L IY
+great G R EY1 T
+greed G R IY1 D
+greedy G R IY1 D IY
+growth G R OW1 TH
+hand HH AE1 N D
+happily HH AE1 P AH L IY
+happiness HH AE1 P IY N AH S
+hard HH AA1 R D
+has HH AE Z
+hate HH EY1 T
+hating HH EY1 T IH NG
+hatred HH EY1 T R AH D
+have HH AE V
+he HH IY
+heart HH AA1 R T
+heat HH IY1 T
+heaven HH EH1 V AH N
+her HH ER
+highest HH AY1 AH S T
+him HH IH M
+himself HH IH M S EH1 L F
+his HH IH Z
+hollowness HH AA1 L OW N AH S
+how HH AW1
+i AY
+if IH F
+in IH N
+injuring IH1 N JH ER IH NG
+intelligent IH N T EH1 L AH JH AH N T
+into IH N T UW
+is IH Z
+it IH T
+its IH T S
+itself IH T S EH1 L F
+journey JH ER1 N IY
+joy JH OY1
+knows N OW1 Z
+lake L EY1 K
+lamp L AE1 M P
+lamps L AE1 M P S
+law L AO1
+laws L AO1 Z
+leaves L IY1 V Z
+less L EH1 S
+let L EH1 T
+li L IY1
+life L AY1 F
+light L AY1 T
+lightly L AY1 T L IY
+like L AY1 K
+listened L IH1 S AH N D
+little L IH1 T AH L
+live L IH1 V
+long L AO1 NG
+look L UH1 K
+looking L UH1 K IH NG
+lotus L OW1 T AH S
+love L AH1 V
+made M EY1 D
+make M EY1 K
+man M AE1 N
+mind M AY1 N D
+mirage M ER AA1 ZH
+moon M UW1 N
+more M AO1 R
+mountain M AW1 N T AH N
+movement M UW1 V M AH N T
+muddy M AH1 D IY
+my M AY
+nave N EY1 V
+near N IH1 R
+nectar N EH1 K T ER
+never N EH1 V ER
+nigh N AY1
+night N AY1 T
+no N OW1
+not N AA1 T
+nothing N AH1 TH IH NG
+now N AW1
+of AH V
+old OW1 L D
+on AA N
+one W AH1 N
+or AO R
+other AH1 DH ER
+our AW R
+out AW1 T
+outside AW T S AY1 D
+overcome OW V ER K AH1 M
+overcomes OW V ER K AH1 M Z
+own OW1 N
+path P AE1 TH
+peace P IY1 S
+people P IY1 P AH L
+perish P EH1 R IH SH
+plants P L AE1 N T S
+pot P AA1 T
+praise P R EY1 Z
+precedence P R EH1 S AH D AH N S
+pure P Y UH1 R
+rain R EY1 N
+rest R EH1 S T
+result R IH Z AH1 L T
+river R IH1 V ER
+road R OW1 D
+rock R AA1 K
+rule R UW1 L
+sage S EY1 JH
+saying S EY1 IH NG
+scent S EH1 N T
+secure S IH K Y UH1 R
+sees S IY1 Z
+self S EH1 L F
+serene S ER IY1 N
+shadow SH AE1 D OW
+shaken SH EY1 K AH N
+shall SH AE L
+single S IH1 NG G AH L
+sky S K AY1
+smooth S M UW1 DH
+so S OW
+soft S AO1 F T
+solid S AA1 L AH D
+space S P EY1 S
+speaks S P IY1 K S
+spirit S P IH1 R AH T
+spokes S P OW1 K S
+step S T EH1 P
+still S T IH1 L
+stillness S T IH1 L N AH S
+strong S T R AO1 NG
+supple S AH1 P AH L
+take T EY1 K
+tao D AW1
+than DH AE N
+that DH AE T
+the DH AH
+their DH EH R
+them DH EH M
+then DH EH N
+there DH EH R
+they DH EY
+things TH IH1 NG Z
+think TH IH1 NG K
+thirty TH ER1 T IY
+this DH IH S
+those DH OW Z
+though DH OW
+thought TH AO1 T
+thoughts TH AO1 T S
+thousand TH AW1 Z AH N D
+thy DH AY
+time T AY1 M
+to T UW
+trees T R IY1 Z
+truth T R UW1 TH
+under AH1 N D ER
+understands AH N D ER S T AE1 N D Z
+unite Y UW N AY1 T
+unto AH1 N T UW
+up AH1 P
+upon AH P AA1 N
+us AH1 S
+use Y UW1 S
+valley V AE1 L IY
+vessels V EH1 S AH L Z
+village V IH1 L IH JH
+was W AH Z
+watch W AA1 CH
+water W AO1 T ER
+we W IY
+weak W IY1 K
+what W AH1 T
+wheel W IY1 L
+when W EH N
+who HH UW1
+wind W IH1 N D
+window W IH1 N D OW
+windows W IH1 N D OW Z
+wise W AY1 Z
+with W IH DH
+withered W IH1 DH ER D
+without W IH DH AW1 T
+will W IH L
+world W ER1 L D
+ye Y IY
+yet Y EH1 T
+you Y UW
+your Y AO R
+yourselves Y AO R S EH1 L V Z
+me M IY
+men M EH1 N

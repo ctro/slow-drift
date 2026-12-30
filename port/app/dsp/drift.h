@@ -42,6 +42,7 @@ const world_t *drift_world(void);
 const chord_t *drift_chord(void);
 int drift_turn(void);                                            /* which of the round's four chords */
 float drift_progress(void);                                     /* 0..1 towards the next change */
+void drift_lesson(void); void drift_voice(int on, float level, int tongue); int drift_reciting(void);
 void drift_octave(int by);                                       /* the melody, whole octaves up or down */
 void drift_voices(int most);                                    /* at most this many sound at once, the quietest dropped */
 int drift_sounding(void);
